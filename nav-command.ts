@@ -13,13 +13,13 @@ type WarpDrive = {
 
 type NavigationCommand = Destination | WarpDrive;
 
-const destination: Destination = {
+let destination: Destination = {
   planetName: 'Mars',
   sector: 'Solar System',
   timestamp: new Date(),
 };
 
-const warpDrive: WarpDrive = {
+let warpDrive: WarpDrive = {
   warpFactor: 9.5,
   timestamp: new Date('2025-02-15T10:30:00Z'),
 };
