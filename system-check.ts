@@ -1,3 +1,5 @@
+// system-check.ts
+
 type Component =
   | string
   | number
@@ -18,13 +20,19 @@ function getComponentInfo(component: Component): string {
     return `Component Value: ${component}`;
   }
 
-  if (component.type === 'sensor') {
-    return `Sensor Status: ${component.status}`;
+  if (typeof component === 'object' && component !== null) {
+    if ('type' in component) {
+      if (component.type === 'sensor') {
+        return `Sensor Status: ${component.status}`;
+      } else if (component.type === 'motor') {
+        return `Motor Speed: ${component.speed}`;
+      } else {
+        return 'Invalid Component Type';
+      }
+    } else {
+      return 'Unknown Object Component';
+    }
   }
 
-  if (component.type === 'motor') {
-    return `Motor Speed: ${component.speed}`;
-  }
-
-  return 'Unknown Object Component';
+  return 'Invalid Component Type';
 }
