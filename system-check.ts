@@ -7,7 +7,7 @@ type Component =
 
 function getComponentInfo(component: Component): string {
   if (component === null) {
-    return 'Unknown Object Component';
+    return 'Invalid Component Type';
   }
 
   if (typeof component === 'string') {
@@ -26,5 +26,5 @@ function getComponentInfo(component: Component): string {
     return `Motor Speed: ${component.speed}`;
   }
 
-  return 'Invalid Component Type';
+  return 'Unknown Object Component';
 }
