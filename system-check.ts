@@ -7,7 +7,7 @@ type Component =
 
 function getComponentInfo(component: Component): string {
   if (component === null) {
-    return 'Invalid Component Type';
+    return 'Unknown Object Component';
   }
 
   if (typeof component === 'string') {
