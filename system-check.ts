@@ -26,5 +26,5 @@ function getComponentInfo(component: Component): string {
     return `Motor Speed: ${component.speed}`;
   }
 
-  return 'Unknown Object Component';
+  return 'Invalid Component Type';
 }
