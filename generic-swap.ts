@@ -1,3 +1,3 @@
-function getFirstItem<T>(arr: T[]): T | undefined {
-  return arr.length > 0 ? arr[0] : undefined;
+function swap<T, U>(a: T, b: U): [U, T] {
+  return [b, a];
 }
