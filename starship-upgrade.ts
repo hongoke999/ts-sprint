@@ -15,8 +15,7 @@ class System {
 
 class Engine extends System {
   public powerOutput: number;
-
-  private engineEfficiency: number;
+  private _engineEfficiency: number;
 
   constructor(
     name: string,
@@ -26,7 +25,7 @@ class Engine extends System {
   ) {
     super(name, status);
     this.powerOutput = powerOutput;
-    this.engineEfficiency = engineEfficiency;
+    this._engineEfficiency = engineEfficiency;
   }
 
   increasePower(): void {
@@ -36,18 +35,17 @@ class Engine extends System {
     this.powerOutput += 10;
   }
 
-  get getEngineEfficiency(): number {
-    return this.engineEfficiency;
+  get engineEfficiency(): number {
+    return this._engineEfficiency;
   }
 
-  set setEngineEfficiency(efficiency: number) {
-    this.engineEfficiency = efficiency;
+  set engineEfficiency(efficiency: number) {
+    this._engineEfficiency = efficiency;
   }
 }
 
 class Shield extends System {
   public capacity: number;
-
   protected shieldModulatorFrequency: number;
 
   constructor(
@@ -85,14 +83,18 @@ class SuperShield extends Shield {
   }
 }
 
-const engine: Engine = new Engine('Main Engine', 'standby', 100, 0.8);
-const shield: Shield = new Shield('Deflector Shield', 'inactive', 500, 3.14);
+const engine = new Engine('Main Engine', 'standby', 100, 0.8);
+const shield = new Shield('Deflector Shield', 'inactive', 500, 3.14);
 
 engine.activate();
 engine.increasePower();
 
 shield.activate();
 shield.engageShields();
+
+console.log(engine.engineEfficiency);
+engine.engineEfficiency = 0.9;
+console.log(engine.engineEfficiency);
 
 const superShield = new SuperShield('Super Deflector', 'inactive', 1000, 6.28);
 superShield.logShieldFrequency();
