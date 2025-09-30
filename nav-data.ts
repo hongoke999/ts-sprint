@@ -6,17 +6,17 @@ interface NavigationLogEntry {
   notes: string;
 }
 
-type NavigationData = {
-  timestamp: NavigationLogEntry['timestamp'];
-  coordinates: NavigationLogEntry['coordinates'];
-};
+interface NavigationData {
+  timestamp: number;
+  coordinates: [number, number, number];
+}
 
-type LogSummary = {
-  timestamp: NavigationLogEntry['timestamp'];
-  coordinates: NavigationLogEntry['coordinates'];
-  speed: NavigationLogEntry['speed'];
-  event: NavigationLogEntry['event'];
-};
+interface LogSummary {
+  timestamp: number;
+  coordinates: [number, number, number];
+  speed: number;
+  event: string;
+}
 
 const navData: NavigationData = {
   timestamp: 1700000000000,
