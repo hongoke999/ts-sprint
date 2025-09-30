@@ -1,5 +1,3 @@
-// starship-upgrade.ts
-
 class System {
   public name: string;
   public status: string;
@@ -17,7 +15,7 @@ class System {
 
 class Engine extends System {
   public powerOutput: number;
-  private _engineEfficiency: number;
+  private engineEfficiency: number;
 
   constructor(
     name: string,
@@ -27,7 +25,7 @@ class Engine extends System {
   ) {
     super(name, status);
     this.powerOutput = powerOutput;
-    this._engineEfficiency = engineEfficiency;
+    this.engineEfficiency = engineEfficiency;
   }
 
   increasePower(): void {
@@ -39,12 +37,12 @@ class Engine extends System {
     this.powerOutput += 10;
   }
 
-  get engineEfficiency(): number {
-    return this._engineEfficiency;
+  getEngineEfficiency(): number {
+    return this.engineEfficiency;
   }
 
-  set engineEfficiency(efficiency: number) {
-    this._engineEfficiency = efficiency;
+  setEngineEfficiency(efficiency: number): void {
+    this.engineEfficiency = efficiency;
   }
 }
 
@@ -97,3 +95,6 @@ engine.increasePower();
 
 shield.activate();
 shield.engageShields();
+
+console.log(engine.getEngineEfficiency());
+engine.setEngineEfficiency(0.9);
