@@ -7,7 +7,6 @@ interface NavigationLogEntry {
 }
 
 type NavigationData = Pick<NavigationLogEntry, 'timestamp' | 'coordinates'>;
-
 type LogSummary = Omit<NavigationLogEntry, 'notes'>;
 
 const navData: NavigationData = {
