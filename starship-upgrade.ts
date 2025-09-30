@@ -1,3 +1,5 @@
+// starship-upgrade.ts
+
 class System {
   public name: string;
   public status: string;
@@ -8,8 +10,8 @@ class System {
   }
 
   activate(): void {
-    console.log(`System activation: "${this.name} system activated!"`);
-    this.status = 'active';
+    console.log('System activation: "' + this.name + ' system activated!"');
+    this.status = "active";
   }
 }
 
@@ -30,7 +32,9 @@ class Engine extends System {
 
   increasePower(): void {
     console.log(
-      `Engine power increase: "Increasing engine power! Current output: ${this.powerOutput}"`
+      'Engine power increase: "Increasing engine power! Current output: ' +
+        this.powerOutput +
+        '"'
     );
     this.powerOutput += 10;
   }
@@ -61,7 +65,7 @@ class Shield extends System {
 
   engageShields(): void {
     console.log(
-      `Shield engagement: "Shields engaged! Capacity: ${this.capacity}"`
+      'Shield engagement: "Shields engaged! Capacity: ' + this.capacity + '"'
     );
   }
 }
@@ -78,23 +82,18 @@ class SuperShield extends Shield {
 
   logShieldFrequency(): void {
     console.log(
-      `SuperShield frequency logging: "Current frequency: ${this.shieldModulatorFrequency}"`
+      'SuperShield frequency logging: "Current frequency: ' +
+        this.shieldModulatorFrequency +
+        '"'
     );
   }
 }
 
-const engine = new Engine('Main Engine', 'standby', 100, 0.8);
-const shield = new Shield('Deflector Shield', 'inactive', 500, 3.14);
+const engine = new Engine("Main Engine", "standby", 100, 0.8);
+const shield = new Shield("Deflector Shield", "inactive", 500, 3.14);
 
 engine.activate();
 engine.increasePower();
 
 shield.activate();
 shield.engageShields();
-
-console.log(engine.engineEfficiency);
-engine.engineEfficiency = 0.9;
-console.log(engine.engineEfficiency);
-
-const superShield = new SuperShield('Super Deflector', 'inactive', 1000, 6.28);
-superShield.logShieldFrequency();
