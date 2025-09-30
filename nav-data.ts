@@ -1,4 +1,3 @@
-//
 interface NavigationLogEntry {
   timestamp: number;
   coordinates: [number, number, number];
@@ -7,9 +6,17 @@ interface NavigationLogEntry {
   notes: string;
 }
 
-type NavigationData = Pick<NavigationLogEntry, 'timestamp' | 'coordinates'>;
+type NavigationData = {
+  timestamp: NavigationLogEntry['timestamp'];
+  coordinates: NavigationLogEntry['coordinates'];
+};
 
-type LogSummary = Omit<NavigationLogEntry, 'notes'>;
+type LogSummary = {
+  timestamp: NavigationLogEntry['timestamp'];
+  coordinates: NavigationLogEntry['coordinates'];
+  speed: NavigationLogEntry['speed'];
+  event: NavigationLogEntry['event'];
+};
 
 const navData: NavigationData = {
   timestamp: 1700000000000,
