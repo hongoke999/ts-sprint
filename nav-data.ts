@@ -11,13 +11,13 @@ type NavigationData = Pick<NavigationLogEntry, 'timestamp' | 'coordinates'>;
 type LogSummary = Omit<NavigationLogEntry, 'notes'>;
 
 const navData: NavigationData = {
-  timestamp: 1700000000000,
-  coordinates: [12, -5, 30],
+  timestamp: 1698765432,
+  coordinates: [52.52, 13.405, 35],
 };
 
 const logSmry: LogSummary = {
-  timestamp: 1700000001000,
-  coordinates: [15, -3, 25],
-  speed: 250,
-  event: 'Course Correction',
+  timestamp: 1698765432,
+  coordinates: [52.52, 13.405, 35],
+  speed: 750,
+  event: 'Takeoff',
 };
