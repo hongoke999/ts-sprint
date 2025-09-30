@@ -1,3 +1,4 @@
+//
 interface NavigationLogEntry {
   timestamp: number;
   coordinates: [number, number, number];
