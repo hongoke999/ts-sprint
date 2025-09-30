@@ -1,4 +1,4 @@
-interface NavigationLogEntry {
+export interface NavigationLogEntry {
   timestamp: number;
   coordinates: [number, number, number];
   speed: number;
@@ -6,16 +6,19 @@ interface NavigationLogEntry {
   notes: string;
 }
 
-type NavigationData = Pick<NavigationLogEntry, 'timestamp' | 'coordinates'>;
+export type NavigationData = Pick<
+  NavigationLogEntry,
+  'timestamp' | 'coordinates'
+>;
 
-type LogSummary = Omit<NavigationLogEntry, 'notes'>;
+export type LogSummary = Omit<NavigationLogEntry, 'notes'>;
 
-const navData: NavigationData = {
+export const navData: NavigationData = {
   timestamp: 1698765432,
   coordinates: [52.52, 13.405, 35],
 };
 
-const logSmry: LogSummary = {
+export const logSmry: LogSummary = {
   timestamp: 1698765432,
   coordinates: [52.52, 13.405, 35],
   speed: 750,
